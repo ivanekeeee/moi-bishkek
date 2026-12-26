@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой Бишкек: игра, где строишь настоящий город</title>
+<meta name="description" content="Градостроительная игра на настоящих улицах Бишкека. Играйте в браузере или на Android, бесплатно.">
+<meta property="og:title" content="Мой Бишкек"><meta property="og:description" content="Построй свой Бишкек на настоящих улицах. Бесплатно, в браузере и на Android.">
+<meta property="og:image" content="https://ivanekeeee.github.io/moi-bishkek/img/hero.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#7a0f1a"><link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:N;src:url(img/n-cyr.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:N;src:url(img/n-lat.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;margin:0}body{font:600 18px/1.55 N,system-ui,sans-serif;color:#14304f;background:#fffdf6}
+a{color:#b3121f}.w{max-width:1080px;margin:auto;padding:0 20px}
+.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;background:#2f7f3a url(img/hero.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,30,55,.05),rgba(10,30,55,.72) 55%,rgba(10,30,55,.92))}
+.hero .w{position:relative;width:100%;padding-bottom:44px;color:#fff}
+h1{font-size:clamp(46px,10vw,104px);line-height:1;font-weight:1000;letter-spacing:-.02em;text-shadow:0 3px 14px rgba(10,30,55,.6);text-wrap:balance}
+.hero p{font-size:clamp(18px,2.4vw,24px);max-width:34em;margin:14px 0 24px}
+.b{display:inline-block;padding:15px 28px;border-radius:16px;font-weight:900;font-size:20px;text-decoration:none;margin:0 10px 10px 0}
+.b.p{background:#ffc52e;color:#3a2400;box-shadow:0 5px 0 #c98a00}.b.s{background:#fff;color:#14304f;box-shadow:0 5px 0 #a9bccd}
+.b:active{transform:translateY(4px);box-shadow:none}.b:focus-visible,a:focus-visible{outline:4px solid #53b9f0;outline-offset:3px}
+.orn{height:22px;background:repeating-linear-gradient(90deg,#c8202c 0 44px,#157a80 44px 88px);border-block:4px solid #ffc52e}
+h2{font-size:clamp(28px,4vw,40px);font-weight:1000;line-height:1.15;margin:56px 0 16px}
+.c{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 36px}.c p{padding:14px 0;border-top:3px solid #ffc52e}.c b{display:block;font-size:21px;font-weight:900}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.g img{width:100%;height:auto;border-radius:14px;display:block}
+ol{padding-left:1.3em}li{margin:6px 0}footer{margin-top:56px;padding:26px 0 40px;background:#14304f;color:#cfe0f0;font-size:15px}footer a{color:#ffd66b}
+@media(max-width:700px){.g{grid-template-columns:1fr 1fr}.b{display:block;text-align:center;margin-right:0}}
+</style></head><body>
+<header class="hero"><div class="w"><h1>Мой Бишкек</h1><p>Игра, где строишь свой город на настоящих улицах Бишкека. Выбирай район, чини свет, ставь дома, школы и парки.</p>
+<a class="b p" href="play/">Играть в браузере</a><a class="b s" href="moi-bishkek.apk" download>Скачать для Android, 15 МБ</a></div></header>
+<div class="orn"></div>
+<main class="w">
+<h2>Что в игре</h2>
+<div class="c"><p><b>Четыре района</b>Октябрьский, Первомайский, Ленинский и Свердловский. Начинаете со своего, остальные открываются по пути.</p>
+<p><b>Места, которые узнаешь</b>Ала-Тоо, ЦУМ, Ошский базар, цирк, филармония и торговые центры.</p>
+<p><b>Город живёт</b>Ездят машины и автобусы, вечером загораются окна, зимой бывает смог и пропадает свет.</p></div>
+<h2>Кадры</h2>
+<div class="g"><a href="img/alatoo.jpg"><img src="img/alatoo.jpg" width="1080" height="1350" loading="lazy" alt="Площадь Ала-Тоо в игре"></a><a href="img/tsum.jpg"><img src="img/tsum.jpg" width="1080" height="1350" loading="lazy" alt="ЦУМ в игре"></a><a href="img/osh.jpg"><img src="img/osh.jpg" width="1080" height="1350" loading="lazy" alt="Ошский базар в игре"></a><a href="img/circus.jpg"><img src="img/circus.jpg" width="1080" height="1350" loading="lazy" alt="Цирк в игре"></a></div>
+<h2>Как поставить на Android</h2>
+<ol><li>Нажмите «Скачать для Android» и откройте файл.</li><li>Телефон спросит разрешение на установку из браузера: игры пока нет в Google Play, поэтому это нормально.</li><li>Запустите «Мой Бишкек». Прогресс хранится на телефоне.</li></ol>
+<p style="margin-top:12px">Это ранняя версия. Если что-то сломалось, напишите нам в <a href="https://www.threads.com/@true.bishkek">Threads</a>.</p>
+<h2>Для редакций</h2>
+<p>Кадры с этой страницы можно публиковать бесплатно с указанием игры «Мой Бишкек». Вопросы: <a href="https://www.threads.com/@true.bishkek">@true.bishkek</a>.</p>
+</main>
+<footer><div class="w">Карта: © участники <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Игра бесплатная.</div></footer>
+</body></html>
