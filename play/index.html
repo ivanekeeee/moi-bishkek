@@ -16,4 +16,9 @@ const lay = () => {
 const field = x => x?.matches?.('input:not([type=range]):not([type=checkbox]),textarea');
 f.onload = () => { const d = f.contentDocument; typing = false; for (const k of ['pointerdown', 'touchend', 'click']) d.addEventListener(k, () => { tap = Date.now(); }, true); d.addEventListener('focusin', e => { if (field(e.target) && Date.now() - tap < 1500) { clearTimeout(t); typing = true; lay(); } }); d.addEventListener('focusout', () => { clearTimeout(t); t = setTimeout(() => { typing = !!field(d.activeElement); lay(); }, 250); }); lay(); f.contentWindow.focus(); };
 document.body.append(f); lay(); addEventListener('resize', lay);  setInterval(() => { lay(); }, 500);
+</script><script>
+// Счётчик: только числа (сколько открыли, сколько устройств, сколько играли минуту). Имён, адресов и меток нет.
+(() => { if (!/github\.io$/.test(location.hostname) || navigator.webdriver) return; const hit = k => fetch('https://abacus.jasoncameron.dev/hit/mb-7k2q9x/' + k, { referrerPolicy: 'no-referrer', credentials: 'omit', keepalive: true }).catch(() => { });
+  hit('open'); hit('open-play'); try { if (!localStorage.getItem('mb-cnt')) { localStorage.setItem('mb-cnt', '1'); hit('people'); } } catch { }
+  let s = 0; const t = setInterval(() => { if (!document.hidden && ++s === 60) { hit('min1'); clearInterval(t); } }, 1000); })();
 </script></body></html>
