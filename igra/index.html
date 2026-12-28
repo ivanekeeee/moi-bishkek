@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Мой Бишкек</title><meta name="description" content="Игра про Бишкек. Нажмите и сразу играйте."><meta property="og:title" content="Мой Бишкек, игра про Бишкек"><meta property="og:description" content="Нажмите и сразу играйте, скачивать не надо."><meta property="og:image" content="https://ivanekeeee.github.io/moi-bishkek/img/alatoo.jpg"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1b7fc2">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#4aa8ec;touch-action:none;overscroll-behavior:none}#f{position:fixed;left:0;top:0;border:0;display:block;transform-origin:0 0}#s{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}</style>
+</head><body><div id="s"></div><script>
+// Обёртка игры: телефон держат стоя, а игра лежит на боку. Сама игра в igra.html, в неё ничего не добавлено.
+const f = document.createElement('iframe'), s = document.getElementById('s'); f.id = 'f'; f.title = 'Мой Бишкек'; f.allow = 'autoplay; fullscreen; vibrate'; f.src = '../play/igra.html' + location.search.replace(/[?&]v=\d+/, '') + location.hash;
+let typing = false, t = 0, tap = 0; const mq = matchMedia('(pointer:coarse)'), phone = () => mq.matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 900) || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const lay = () => {
+  if (typing && !field(f.contentDocument?.activeElement) && Date.now() - tap > 1500) typing = false;
+  const w = innerWidth, h = innerHeight, r = phone() && h > w && !typing, c = getComputedStyle(s), p = k => c['padding' + k];
+  f.style.width = (r ? h : w) + 'px'; f.style.height = (r ? w : h) + 'px'; f.style.transform = r ? `translateX(${w}px) rotate(90deg)` : 'none';
+  // вырез камеры и полоса снизу: у повёрнутой картинки стороны другие
+  const e = f.contentDocument?.documentElement; if (e) for (const [k, v] of Object.entries(r ? { top: 'Right', right: 'Bottom', bottom: 'Left', left: 'Top' } : { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left' })) e.style.setProperty('--safe-area-inset-' + k, p(v));
+};
+// пока пишут текст, картинка стоит прямо: клавиатура телефона лечь набок не может
+const field = x => x?.matches?.('input:not([type=range]):not([type=checkbox]),textarea');
+f.onload = () => { const d = f.contentDocument; typing = false; for (const k of ['pointerdown', 'touchend', 'click']) d.addEventListener(k, () => { tap = Date.now(); }, true); d.addEventListener('focusin', e => { if (field(e.target) && Date.now() - tap < 1500) { clearTimeout(t); typing = true; lay(); } }); d.addEventListener('focusout', () => { clearTimeout(t); t = setTimeout(() => { typing = !!field(d.activeElement); lay(); }, 250); }); lay(); f.contentWindow.focus(); };
+document.body.append(f); lay(); addEventListener('resize', lay);  setInterval(() => { lay(); }, 500);
+</script></body></html>
